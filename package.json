@@ -1,0 +1,37 @@
+{
+  "name": "@physmat/pixel-aces-wasm",
+  "version": "1.0.0",
+  "description": "Replace 4 bloated color & shader libraries with one 7 KB zero-import WASM32 kernel: Stephen Hill ACES RRT+ODT, Björn Ottosson OKLab, WCAG 3.0 APCA Lc, Dielectric Fresnel & 99.65% white-furnace GGX.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "bin": {
+    "pkg": "./cli.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "cli.mjs",
+    "pixel_aces_wasm.wasm",
+    "LICENSE",
+    "README.md",
+    "manifest.sha256.json"
+  ],
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "homepage": "https://physmatlab.com/tools.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/physmat-lab/pixel-aces-wasm.git"
+  },
+  "keywords": [
+    "wasm",
+    "webassembly",
+    "zero-dependencies",
+    "physmat",
+    "graphics-color"
+  ]
+}

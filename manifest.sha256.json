@@ -1,0 +1,11 @@
+{
+  "schema": "PHYSMAT_OPEN_CORE_MANIFEST_V1",
+  "id": "pixel_aces_wasm",
+  "pkg_name": "pixel-aces-wasm",
+  "ocean_mode": "RED_OCEAN_CRUSHER",
+  "wasm_file": "pixel_aces_wasm.wasm",
+  "wasm_bytes": 7441,
+  "wasm_sha256": "461770b039f1a95641985b5ecdaa8a145c2b0f79a52ba7de179c75e477575593",
+  "sterile_leaks": 0,
+  "built_at_utc": "2026-12-26T13:35:29Z"
+}
