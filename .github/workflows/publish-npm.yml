@@ -1,0 +1,31 @@
+name: Publish to npm (OIDC Trusted Publisher)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Run WASM unit tests
+        run: npm test
+      - name: Verify tarball packaging
+        run: npm pack --dry-run
+      - name: Configure npm auth if NPM_TOKEN secret is set
+        if: ${{ secrets.NPM_TOKEN != '' }}
+        run: npm config set //registry.npmjs.org/:_authToken "${NPM_TOKEN}"
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish to npm with OIDC provenance
+        run: npm publish --provenance --access public
